@@ -27,6 +27,13 @@
     var real = s / f;
     return { meses: n, final: s, aportado: aport, real: real, rentaMensualReal: real * (o.retiroPct / 100) / 12 };
   }
-  var api = { UMA_ANUAL: UMA_ANUAL, TOPE_UMA: TOPE_UMA, isrAnual: isrAnual, deduccion: deduccion, proyeccion: proyeccion };
+  // Saldo y aportación acumulada al cierre de cada año (para gráficas)
+  function serie(o) {
+    var n = Math.max(0, Math.round((o.edadRetiro - o.edad) * 12)), rm = o.tasa / 100 / 12, g = (o.crece || 0) / 100;
+    var s = o.inicial || 0, ap = o.mensual, aport = s, out = [{ edad: o.edad, saldo: s, aportado: aport }];
+    for (var m = 1; m <= n; m++) { s = s * (1 + rm) + ap; aport += ap; if (m % 12 === 0 || m === n) out.push({ edad: o.edad + m / 12, saldo: s, aportado: aport }); if (m % 12 === 0) ap *= 1 + g; }
+    return out;
+  }
+  var api = { serie: serie, UMA_ANUAL: UMA_ANUAL, TOPE_UMA: TOPE_UMA, isrAnual: isrAnual, deduccion: deduccion, proyeccion: proyeccion };
   if (typeof module === 'object' && module.exports) module.exports = api; else root.Retiro = api;
 })(typeof window !== 'undefined' ? window : this);

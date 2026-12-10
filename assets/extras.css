@@ -1,0 +1,26 @@
+/* Gráficas, pestañas, iconos de herramientas y tarjeta de Instagram. Usa las variables de color del sitio. */
+:root { --chart-1: var(--c1, var(--deep)); --chart-2: var(--c2, var(--focus)); --chart-3: var(--c3, #C25B00); --chart-4: var(--c4, #6B5CA5); }
+.ptz-ch { width: 100%; height: auto; display: block; }
+.ptz-ch .g { stroke: var(--line); stroke-width: 1; }
+.ptz-ch .tk { fill: var(--muted); font: 13.5px system-ui, sans-serif; }
+.ptz-ch .vl { fill: var(--ink); font: 600 13.5px system-ui, sans-serif; }
+.ptz-ch .b { font-weight: 800; fill: var(--ink); }
+.ptz-lg { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 0; margin: 8px 0 0; font-size: .85rem; color: var(--muted); }
+.ptz-lg .sw { display: inline-block; width: 18px; height: 4px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+.ptz-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin: 14px 0 12px; flex-wrap: wrap; }
+.ptz-tabs button { font: inherit; background: none; border: 0; border-bottom: 3px solid transparent; padding: 8px 14px; cursor: pointer; color: var(--muted); font-weight: 600; min-height: 40px; }
+.ptz-tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--deep); }
+.ptz-tabs button:focus-visible { outline: 2px solid var(--focus, var(--deep)); outline-offset: -2px; }
+.ptz-tp[hidden] { display: none; }
+.chart-card { margin-top: 18px; }
+a.tool .ico { display: inline-flex; width: 40px; height: 40px; border-radius: 10px; background: var(--surface); color: var(--deep); align-items: center; justify-content: center; margin-bottom: 10px; }
+a.tool .ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ig-card { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 12px; padding: 18px; background: var(--surface); }
+.ig-card .ig-ico { width: 52px; height: 52px; border-radius: 14px; background: var(--deep); color: var(--bg); display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.ig-card .ig-ico svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ig-card h2 { margin: 0 0 2px; font-size: 1.05rem; text-transform: none; letter-spacing: 0; color: var(--ink); }
+.ig-card p { margin: 0; color: var(--muted); font-size: .92rem; }
+.ig-card .ig-txt { flex: 1 1 220px; }
+.ig-link { display: inline-flex; align-items: center; gap: 6px; }
+.ig-link svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; vertical-align: -3px; }
+.ig-card .btn { text-decoration: none; }

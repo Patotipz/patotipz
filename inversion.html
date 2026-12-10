@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/widgets.css">
 <link rel="stylesheet" href="assets/nav.css">
+<link rel="stylesheet" href="assets/extras.css">
 </head>
 <body>
 <header class="site-h">
@@ -76,8 +77,7 @@
 <footer class="site-f"><p>Estimación informativa; las tasas futuras no están garantizadas. No es asesoría financiera, legal ni fiscal. Confirma montos y condiciones con la institución o un profesional.</p></footer>
 <script src="assets/config.js"></script>
 <script src="assets/site.js"></script>
-<script src="assets/config.js"></script>
-<script src="assets/site.js"></script>
+<script src="assets/charts.js"></script>
 <script src="assets/inversion.js"></script>
 <script>
 (function () {
@@ -103,17 +103,22 @@
       var tr = E('tr', { class: r[1] === 'final' ? 'tot' : '' }, [E('th', { scope: 'row', text: r[0], style: 'font-weight:' + (r[1] === 'final' ? '800' : '400') })]);
       res.forEach(function (x) { tr.appendChild(td(M(x[r[1]]))); }); tb.appendChild(tr);
     });
-    out.appendChild(E('div', { style: 'overflow-x:auto' }, [E('table', { class: 't' }, [E('thead', {}, [head]), tb])]));
-    // evolución por año
-    var det = E('details', { style: 'margin-top:12px' }, [E('summary', { text: 'Ver evolución año por año' })]);
+    var sumN = E('div', { style: 'overflow-x:auto' }, [E('table', { class: 't' }, [E('thead', {}, [head]), tb])]);
+    function lab(p) { return p.mes % 12 === 0 ? String(p.mes / 12) : (p.mes / 12).toFixed(1); }
     var h2 = E('tr', {}, [E('th', { text: 'Año' })].concat(os.map(function (o) { return E('th', { text: o.name }); })));
     var b2 = E('tbody');
     res[0].serie.forEach(function (p, i) {
-      var tr = E('tr', {}, [E('th', { scope: 'row', text: (p.mes % 12 === 0 ? p.mes / 12 : (p.mes / 12).toFixed(1)) + '', style: 'font-weight:400' })]);
+      var tr = E('tr', {}, [E('th', { scope: 'row', text: lab(p), style: 'font-weight:400' })]);
       res.forEach(function (x) { tr.appendChild(td(M(x.serie[i].saldo))); }); b2.appendChild(tr);
     });
-    det.appendChild(E('div', { style: 'overflow-x:auto' }, [E('table', { class: 't' }, [E('thead', {}, [h2]), b2])]));
-    out.appendChild(det);
+    var yrN = E('div', { style: 'overflow-x:auto' }, [E('table', { class: 't' }, [E('thead', {}, [h2]), b2])]);
+    var chN = E('div');
+    PTZChart.line(chN, { label: 'Saldo por año de cada opción frente a lo que aportas', labels: res[0].serie.map(lab),
+      series: os.map(function (o, i) { return { name: o.name + ' (' + PTZ.pct(o.tasa) + ')', values: res[i].serie.map(function (p) { return p.saldo; }) }; })
+        .concat([{ name: 'Lo que aportas', dash: true, values: res[0].serie.map(function (p) { return p.aportado; }) }]), fmt: M });
+    chN.appendChild(E('p', { class: 'note', text: 'Años en el eje horizontal. La distancia entre cada línea y la punteada es tu ganancia.' }));
+    var tabHost = E('div'); out.appendChild(tabHost);
+    PTZChart.tabs(tabHost, [{ label: 'Resumen', node: sumN }, { label: 'Gráfica', node: chN }, { label: 'Año por año', node: yrN }]);
     var b = E('button', { class: 'btn ghost', type: 'button', text: 'Enviarme mis resultados' });
     out.appendChild(E('div', { class: 'actions' }, [b]));
     PTZ.mountEmail(b, function () {
@@ -146,6 +151,7 @@
   PTZ.mountComments($('comments'), 'Inversión');
 })();
 </script>
+<script src="assets/social.js"></script>
 <script src="assets/nav.js"></script>
 </body>
 </html>

@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/widgets.css">
 <link rel="stylesheet" href="assets/nav.css">
+<link rel="stylesheet" href="assets/extras.css">
 </head>
 <body>
 <header class="site-h">
@@ -72,6 +73,7 @@
 <footer class="site-f"><p>Estimación informativa; las tasas futuras no están garantizadas. No es asesoría financiera, legal ni fiscal. Confirma montos y condiciones con la institución o un profesional.</p></footer>
 <script src="assets/config.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/charts.js"></script>
 <script src="assets/retiro.js"></script>
 <script>
 (function () {
@@ -110,12 +112,20 @@
     else {
       p = Retiro.proyeccion({ edad: edad, edadRetiro: edadr, inicial: ini, mensual: apm, tasa: tasa, inflacion: inf, crece: crece, retiroPct: rp });
       r.appendChild(E('h2', { text: 'A los ' + edadr + ' años (en ' + Math.round(p.meses / 12) + ' años)' }));
-      r.appendChild(tbl([
+      var sumN = E('div');
+      sumN.appendChild(tbl([
         { k: 'Total que habrás aportado', v: M0(p.aportado) },
         { k: 'Saldo estimado', v: M0(p.final), t: true },
         { k: 'Saldo en pesos de hoy', v: M0(p.real), t: true },
         { k: 'Renta mensual en pesos de hoy (' + PTZ.pct(rp, 1) + ' anual)', v: M0(p.rentaMensualReal) }]));
-      r.appendChild(E('p', { class: 'note', text: 'No incluye ISR al retirar, comisiones del producto ni la pensión de tu Afore obligatoria. Rendimientos reales pueden ser distintos.' }));
+      sumN.appendChild(E('p', { class: 'note', text: 'No incluye ISR al retirar, comisiones del producto ni la pensión de tu Afore obligatoria. Rendimientos reales pueden ser distintos.' }));
+      var sr = Retiro.serie({ edad: edad, edadRetiro: edadr, inicial: ini, mensual: apm, tasa: tasa, crece: crece });
+      var chN = E('div');
+      PTZChart.area(chN, { label: 'Saldo por edad: lo que aportas y lo que ganan tus aportaciones', labels: sr.map(function (q) { return String(Math.round(q.edad * 10) / 10).replace(/\.0$/, ''); }),
+        series: [{ name: 'Lo que aportas', values: sr.map(function (q) { return q.aportado; }) }, { name: 'Rendimientos', values: sr.map(function (q) { return Math.max(0, q.saldo - q.aportado); }) }], fmt: M0 });
+      chN.appendChild(E('p', { class: 'note', text: 'Edad en el eje horizontal. Con los años, la parte de rendimientos va ganando peso frente a lo que aportas.' }));
+      var tabHost = E('div'); r.appendChild(tabHost);
+      PTZChart.tabs(tabHost, [{ label: 'Resumen', node: sumN }, { label: 'Gráfica', node: chN }]);
       lines = lines.concat([{ k: 'Edad actual / de retiro', v: edad + ' / ' + edadr }, { k: 'Rendimiento supuesto', v: PTZ.pct(tasa) }, { k: 'Saldo estimado', v: M0(p.final) }, { k: 'Saldo en pesos de hoy', v: M0(p.real) }, { k: 'Renta mensual en pesos de hoy', v: M0(p.rentaMensualReal) }]);
     }
     if (lines.length) {
@@ -133,5 +143,7 @@
   PTZ.mountComments($('comments'), 'Retiro');
 })();
 </script>
+<script src="assets/social.js"></script>
+<script src="assets/nav.js"></script>
 </body>
 </html>

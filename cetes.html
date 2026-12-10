@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/widgets.css">
 <link rel="stylesheet" href="assets/nav.css">
+<link rel="stylesheet" href="assets/extras.css">
 </head>
 <body>
 <header class="site-h">
@@ -40,6 +41,8 @@
     <div class="card soft" aria-live="polite" id="out"></div>
   </section>
 
+  <section class="card chart-card"><h2>Rendimiento anual: bruto, neto e inflación</h2><div id="ch1"></div><p class="note">Rendimientos anualizados con capitalización. Si el neto queda por debajo de la inflación, tu dinero pierde poder de compra.</p></section>
+
   <section class="card" style="margin-top:18px">
     <h2>Cómo se calcula</h2>
     <ul>
@@ -56,6 +59,7 @@
 <footer class="site-f"><p>Estimación informativa. No es asesoría financiera, legal ni fiscal. Confirma montos y condiciones con la institución o un profesional.</p></footer>
 <script src="assets/config.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/charts.js"></script>
 <script src="assets/cetes.js"></script>
 <script>
 (function () {
@@ -65,10 +69,13 @@
   var body;
   function row(k, v, strong) { body.appendChild(E('tr', { class: strong ? 'tot' : '' }, [E('th', { scope: 'row', text: k, style: 'font-weight:' + (strong ? '800' : '400') }), E('td', { class: 'n', text: v })])); }
   function render() {
-    var out = $('out'); out.textContent = '';
+    var out = $('out'); out.textContent = ''; $('ch1').textContent = '';
     var monto = num('monto'), dias = parseInt($('dias').value, 10), tasa = num('tasa'), inf = num('inf'), anios = num('anios');
     if (!(monto >= 100) || !(tasa >= 0)) { out.appendChild(E('p', { text: 'Escribe un monto (mínimo $100) y una tasa válida.' })); return; }
     var r = Cetes.inversion({ monto: monto, dias: dias, tasa: tasa, inflacion: isFinite(inf) ? inf : null });
+    var vals = [r.anualBruta * 100, r.anualNeta * 100], labs = ['Bruto', 'Neto (con ISR)'], cols = ['var(--chart-2)', 'var(--chart-1)'];
+    if (isFinite(inf)) { vals.push(inf); labs.push('Inflación'); cols.push('var(--chart-3)'); }
+    PTZChart.bars($('ch1'), { label: 'Rendimiento anual bruto, neto e inflación', labels: labs, values: vals, colors: cols });
     out.appendChild(E('h2', { text: 'Resultado a ' + dias + ' días' }));
     body = E('tbody'); out.appendChild(E('table', { class: 't' }, [body]));
     row('Recibes al vencimiento', M(r.valorFinal), true);
@@ -115,6 +122,7 @@
   PTZ.mountComments($('comments'), 'CETES');
 })();
 </script>
+<script src="assets/social.js"></script>
 <script src="assets/nav.js"></script>
 </body>
 </html>

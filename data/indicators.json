@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T01:01:35.144376+00:00",
+ "updated": "2026-12-17T23:02:51.884475+00:00",
  "source": "Banco de México (SIE)",
  "items": [
   {
@@ -7,8 +7,8 @@
    "label": "Dólar (FIX)",
    "kind": "mxn",
    "decimals": 4,
-   "value": 19.966,
-   "date": "2026-12-16",
+   "value": 19.9257,
+   "date": "2026-12-17",
    "title": "Tipo de cambio                                          Pesos por dólar E.U.A. Tipo de cambio para solventar obligaciones denominadas en moneda extranjera Fecha de determinación (FIX)"
   },
   {
@@ -16,8 +16,8 @@
    "label": "TIIE 28 días",
    "kind": "pct",
    "decimals": 4,
-   "value": 6.5047,
-   "date": "2026-12-17",
+   "value": 6.4946,
+   "date": "2026-12-18",
    "title": "TIIE a 28 días Tasa de interés en por ciento anual"
   },
   {

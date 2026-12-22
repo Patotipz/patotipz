@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T01:50:38.807888+00:00",
+ "updated": "2026-12-22T23:56:49.724433+00:00",
  "source": "Banco de México (SIE)",
  "items": [
   {
@@ -7,8 +7,8 @@
    "label": "Dólar (FIX)",
    "kind": "mxn",
    "decimals": 4,
-   "value": 19.9452,
-   "date": "2026-12-21",
+   "value": 19.964,
+   "date": "2026-12-22",
    "title": "Tipo de cambio                                          Pesos por dólar E.U.A. Tipo de cambio para solventar obligaciones denominadas en moneda extranjera Fecha de determinación (FIX)"
   },
   {
@@ -16,8 +16,8 @@
    "label": "TIIE 28 días",
    "kind": "pct",
    "decimals": 4,
-   "value": 6.5047,
-   "date": "2026-12-22",
+   "value": 6.5348,
+   "date": "2026-12-23",
    "title": "TIIE a 28 días Tasa de interés en por ciento anual"
   },
   {
@@ -52,29 +52,29 @@
   {
    "id": "SF43936",
    "dias": 28,
-   "value": 6.21,
-   "date": "2026-12-17",
+   "value": 6.35,
+   "date": "2026-12-24",
    "title": "Valores gubernamentales                        Resultados de la subasta semanal Tasa de rendimiento                            Cetes a 28 días"
   },
   {
    "id": "SF43939",
    "dias": 91,
-   "value": 6.47,
-   "date": "2026-12-17",
+   "value": 6.5,
+   "date": "2026-12-24",
    "title": "Valores gubernamentales                        Resultados de la subasta semanal Tasa de rendimiento                            Cetes a 91 días"
   },
   {
    "id": "SF43942",
    "dias": 182,
-   "value": 6.64,
-   "date": "2026-12-17",
+   "value": 6.7,
+   "date": "2026-12-24",
    "title": "Valores gubernamentales                        Resultados de la subasta semanal Tasa de rendimiento                            Cetes a 182 días"
   },
   {
    "id": "SF43945",
    "dias": 364,
-   "value": 6.88,
-   "date": "2026-12-10",
+   "value": 7.03,
+   "date": "2026-12-24",
    "title": "Valores gubernamentales                        Resultados de la subasta semanal Tasa de rendimiento                            Cetes a 364 días"
   }
  ]
